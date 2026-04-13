@@ -20,7 +20,7 @@ navigator.mediaDevices.getUserMedia({video: true, audio: true})
             })
             return peer
     } 
-    // per for type init 
+    // peer for type init 
     function MakePeer() {
         client.gotAnswer = false
         let peer = InitPeer('init') 
@@ -41,6 +41,7 @@ navigator.mediaDevices.getUserMedia({video: true, audio: true})
 
         function SignalAnswer(answer) {
             client.gotAnswer = true
+            let peer = client.peer
             peer.signal(answer)
         }
 
@@ -50,6 +51,7 @@ navigator.mediaDevices.getUserMedia({video: true, audio: true})
             video.srcObject = stream
             video.class = 'embed-responsive-item'
             document.querySelector('#peerDiv').appendChild(video)
+            video.play()
         }
 
         function SessionActive() {
